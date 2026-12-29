@@ -1,5 +1,5 @@
 var isHappy = function(n) {
-    while (n !== 1 && n !== 4) {
+    function getSum(n) {
         let sum = 0;
 
         while (n > 0) {
@@ -8,8 +8,16 @@ var isHappy = function(n) {
             n = Math.floor(n / 10);
         }
 
-        n = sum;
+        return sum;
     }
 
-    return n === 1;
+    let slow = n;
+    let fast = getSum(n);
+
+    while (slow !== fast) {
+        slow = getSum(slow);
+        fast = getSum(getSum(fast));
+    }
+
+    return slow === 1;
 };
